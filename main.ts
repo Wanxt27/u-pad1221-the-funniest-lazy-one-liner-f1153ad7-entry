@@ -6,15 +6,20 @@ const TEXT =
   "My smartwatch filed a complaint: 4,000 steps a day, and 3,900 of them are trips to the fridge.";
 
 // --- validate: gate rules for entry.txt ---
+function countSentences(text: string): number {
+  return text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+}
+
 function validate(text: string): void {
   if (text.length < 1 || text.length > 200) {
     throw new Error(`entry must be 1-200 chars, got ${text.length}`);
   }
   if (text.trim().length === 0) throw new Error("entry must not be only whitespace");
+  if (text !== text.trim()) throw new Error("entry must not start or end with whitespace");
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must be a single line");
   }
-  if (text.split(/[.!?]/).filter((s) => s.trim().length > 0).length !== 1) {
+  if (countSentences(text) !== 1) {
     throw new Error("entry must be a single sentence");
   }
 }
